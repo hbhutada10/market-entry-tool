@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalEntry Pro - International Market Entry Assessment Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="loading-screen" class="loading-screen"><div class="loader"><div class="globe">&#127760;</div><p class="loader-text">GlobalEntry Pro</p><p class="loader-sub">International Market Intelligence</p></div></div>
+<header class="header">
+<div class="header-content">
+<div class="logo"><span class="logo-emoji">&#127760;</span><div><h1>GlobalEntry Pro</h1><p class="tagline">International Market Entry Assessment</p></div></div>
+<div class="header-right">
+<button class="theme-toggle" id="theme-toggle">&#9790;</button>
+<nav class="nav">
+<button class="nav-btn active" data-section="assess">Assess Market</button>
+<button class="nav-btn" data-section="compare">Compare</button>
+<button class="nav-btn" data-section="matrix">Risk Matrix</button>
+<button class="nav-btn" data-section="rankings">Rankings</button>
+<button class="nav-btn" data-section="report">Report</button>
+</nav>
+</div>
+</div>
+</header>
+<main class="main">
+<!-- ASSESS MARKET -->
+<section id="assess" class="section active">
+<div class="section-header"><h2>Market Entry Assessment</h2><p>Select a country to get a comprehensive entry feasibility analysis</p></div>
+<div class="assess-controls">
+<select id="country-select" class="country-select"><option value="">Select a target market...</option></select>
+<button id="assess-btn" class="btn-primary">Analyze Market</button>
+</div>
+<div id="assess-results" class="hidden">
+<div class="score-overview" id="score-overview"></div>
+<div class="assess-grid">
+<div class="chart-card"><canvas id="assessRadar"></canvas></div>
+<div class="detail-card" id="detail-card"></div>
+</div>
+<div class="entry-recommendation" id="entry-recommendation"></div>
+</div>
+</section>
+<!-- COMPARE -->
+<section id="compare" class="section">
+<div class="section-header"><h2>Market Comparison</h2><p>Compare up to 3 markets side-by-side on key entry factors</p></div>
+<div class="compare-controls">
+<select id="comp-a" class="comp-select"><option value="">Market A</option></select>
+<select id="comp-b" class="comp-select"><option value="">Market B</option></select>
+<select id="comp-c" class="comp-select"><option value="">Market C (optional)</option></select>
+<button id="compare-btn" class="btn-primary">Compare</button>
+</div>
+<div id="compare-results" class="hidden">
+<div class="chart-card"><canvas id="compareRadar"></canvas></div>
+<div class="compare-table" id="compare-table"></div>
+</div>
+</section>
+<!-- RISK MATRIX -->
+<section id="matrix" class="section">
+<div class="section-header"><h2>Risk vs Opportunity Matrix</h2><p>Visual quadrant mapping of all markets by risk and opportunity scores</p></div>
+<div class="chart-card matrix-chart"><canvas id="matrixChart"></canvas></div>
+<div class="matrix-legend"><span class="quad q1">&#9733; High Opp / Low Risk (Ideal)</span><span class="quad q2">&#9888; High Opp / High Risk</span><span class="quad q3">&#10005; Low Opp / High Risk (Avoid)</span><span class="quad q4">&#8722; Low Opp / Low Risk</span></div>
+</section>
+<!-- RANKINGS -->
+<section id="rankings" class="section">
+<div class="section-header"><h2>Market Rankings</h2><p>All markets ranked by overall entry attractiveness score</p></div>
+<div class="rank-filters"><select id="region-rank-filter"><option value="all">All Regions</option><option value="europe">Europe</option><option value="asia">Asia-Pacific</option><option value="americas">Americas</option><option value="mena">MENA</option><option value="africa">Africa</option></select></div>
+<div class="rank-table" id="rank-table"></div>
+</section>
+<!-- REPORT -->
+<section id="report" class="section">
+<div class="section-header"><h2>Export Market Report</h2><p>Generate a professional market entry assessment report</p></div>
+<div class="report-controls"><select id="report-country"><option value="">Select market for report...</option></select><button id="report-btn" class="btn-primary">Generate Report</button></div>
+<div id="report-output" class="hidden"></div>
+</section>
+</main>
+<footer class="footer">
+<p>Built by <strong>Harsh Sanjay Bhutada</strong> | M.A. Global Management, Hof University of Applied Sciences</p>
+<div class="footer-links"><a href="https://www.linkedin.com/in/harshbhutada1">LinkedIn</a><a href="https://github.com/hbhutada10">GitHub</a></div>
+<p class="footer-sub">International Market Entry Intelligence | Global Management x Data Analytics x Strategy</p>
+</footer>
+<div id="toast-container"></div>
+<script src="app.js"></script>
+</body>
+</html>
