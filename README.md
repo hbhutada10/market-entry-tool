@@ -39,10 +39,6 @@ Based on World Bank / WTO / Heritage Foundation indices:
 - Space Grotesk + Inter fonts
 - CSS3 Custom Properties
 
-## How to Run
-
-Open index.html in any browser. No installation required.
-
 ## Skills Demonstrated
 
 - International Business Strategy
